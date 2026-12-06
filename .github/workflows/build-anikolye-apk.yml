@@ -33,13 +33,13 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '17'
 
       - name: Build Capacitor Android APK
         run: |
           mkdir -p apk_build && cd apk_build
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "ANIKOLYE" "com.anikolye.app" --web-dir ../anikolye_src/docs
           npx cap add android
 
