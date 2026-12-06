@@ -406,21 +406,35 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <script>
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+                const rad = Math.min(Array.isArray(r) ? r[0] : (r || 0), w / 2, h / 2);
+                this.moveTo(x + rad, y);
+                this.arcTo(x + w, y, x + w, y + h, rad);
+                this.arcTo(x + w, y + h, x, y + h, rad);
+                this.arcTo(x, y + h, x, y, rad);
+                this.arcTo(x, y, x + w, y, rad);
+                this.closePath();
+                return this;
+            };
+        }
+
+        const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || window.innerWidth < 768;
         const container = document.getElementById('webgl-canvas');
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x0c0e12);
         scene.fog = new THREE.FogExp2(0x0c0e12, 0.022);
 
-        const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-        camera.position.set(0.15, 1.35, 4.35);
+        const camera = new THREE.PerspectiveCamera(isMobile ? 58 : 42, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0.15, 1.35, isMobile ? 5.1 : 4.35);
 
-        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+        const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, powerPreference: isMobile ? "default" : "high-performance" });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.shadowMap.enabled = true;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+        renderer.shadowMap.enabled = !isMobile;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.05;
+        renderer.toneMappingExposure = isMobile ? 1.25 : 1.05;
         container.appendChild(renderer.domElement);
 
         // --- IŞIKLANDIRMA ---
