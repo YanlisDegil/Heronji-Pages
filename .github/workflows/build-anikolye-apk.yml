@@ -1,0 +1,76 @@
+name: Build ANIKOLYE APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-anikolye-apk.yml'
+      - 'anikolye.html'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Heronji-Pages
+        uses: actions/checkout@v4
+
+      - name: Checkout ANIKOLYE Web App
+        uses: actions/checkout@v4
+        with:
+          repository: cengizcaglar973-sys/anikolye
+          path: anikolye_src
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Build Capacitor Android APK
+        run: |
+          mkdir -p apk_build && cd apk_build
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "ANIKOLYE" "com.anikolye.app" --web-dir ../anikolye_src/docs
+          npx cap add android
+
+          python3 - << 'PY'
+          with open("android/app/src/main/AndroidManifest.xml", "r") as f:
+              xml = f.read()
+          perms = '''
+          <uses-permission android:name="android.permission.CAMERA" />
+          <uses-permission android:name="android.permission.RECORD_AUDIO" />
+          <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+          <uses-permission android:name="android.permission.WAKE_LOCK" />
+          <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+          <uses-permission android:name="android.permission.BLUETOOTH" />
+          <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+          <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+          <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+          '''
+          xml = xml.replace("<application", perms + "\n    <application", 1)
+          with open("android/app/src/main/AndroidManifest.xml", "w") as f:
+              f.write(xml)
+          PY
+
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../../anikolye.apk
+
+      - name: Publish APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: anikolye-latest
+          name: ANIKOLYE Android APK
+          files: anikolye.apk
+          overwrite: true
