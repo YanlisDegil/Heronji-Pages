@@ -326,7 +326,7 @@
                     <button class="terminal-pill wip" onclick="triggerTerminalByIndex(1)"><span class="dot"></span> YANLIŞ DEĞİL</button>
                     <button class="terminal-pill wip" onclick="triggerTerminalByIndex(2)"><span class="dot"></span> J.A.R.V.I.S.</button>
                     <button class="terminal-pill wip" onclick="triggerTerminalByIndex(3)"><span class="dot"></span> FRIDAY</button>
-                    <button class="terminal-pill wip" onclick="triggerTerminalByIndex(4)"><span class="dot"></span> ULTRON</button>
+                    <button class="terminal-pill live" onclick="triggerTerminalByIndex(4)"><span class="dot"></span> ANIKOLYE</button>
                 </div>
             </div>
         </section>
@@ -389,9 +389,9 @@
                                 <div class="control-info"><span class="control-num">04</span><span class="control-lbl">FRIDAY</span></div>
                                 <span class="status-badge-wip">HAZIR DEĞİL</span>
                             </div>
-                            <div class="control-item-row" onclick="triggerTerminalByIndex(4)">
-                                <div class="control-info"><span class="control-num">05</span><span class="control-lbl">ULTRON</span></div>
-                                <span class="status-badge-wip">HAZIR DEĞİL</span>
+                            <div class="control-item-row" onclick="window.open('./anikolye.html', '_blank')">
+                                <div class="control-info"><span class="control-num">05</span><span class="control-lbl">ANIKOLYE</span></div>
+                                <span class="status-badge-active">AKTİF // GİRİŞ</span>
                             </div>
                         </div>
                     </div>
@@ -914,7 +914,7 @@
             { name: 'YANLIŞ DEĞİL', sub: 'MODÜL 02 // GELİŞTİRME', url: null, ready: false },
             { name: 'J.A.R.V.I.S.', sub: 'MODÜL 03 // GELİŞTİRME', url: null, ready: false },
             { name: 'FRIDAY', sub: 'MODÜL 04 // GELİŞTİRME', url: null, ready: false },
-            { name: 'ULTRON', sub: 'MODÜL 05 // GELİŞTİRME', url: null, ready: false }
+            { name: 'ANIKOLYE', sub: 'MODÜL 05 // AKTİF YAYIN', url: './anikolye.html', ready: true }
         ];
 
         function createTerminalTex(title, sub, isLocked, isReady) {

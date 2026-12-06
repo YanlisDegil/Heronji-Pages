@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANIKOLYE | Heronji Modül 05</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 20%, #0f2942 0%, #070b12 65%);
+      color: #f8fafc;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .hub-card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(16px);
+    }
+    .tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: "Syne", sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    p {
+      color: #94a3b8;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      margin-bottom: 28px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-site {
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      color: #04131d;
+    }
+    .btn-apk {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #111827;
+    }
+    .btn-back {
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      min-height: 46px;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hub-card">
+    <span class="tag">MODÜL 05 // AKTİF YAYIN</span>
+    <h1>ANIKOLYE</h1>
+    <p>
+      Görme engelli ve Alzheimer bireyler için gerçek zamanlı nesne tanıma, 128-D yüz tanıma ve sesli hafıza asistanı.
+    </p>
+    <div class="actions">
+      <a class="btn btn-site" href="https://cengizcaglar973-sys.github.io/anikolye/" target="_blank">
+        🌐 Web Uygulamasına Git
+      </a>
+      <a class="btn btn-apk" href="https://github.com/cengizcaglar973-sys/anikolye/releases/latest/download/anikolye.apk" target="_blank">
+        📱 Android APK İndir
+      </a>
+      <a class="btn btn-back" href="./index.html">
+        ← Heronji Ana Sayfasına Dön
+      </a>
+    </div>
+  </div>
+</body>
+</html>
